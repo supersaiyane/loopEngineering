@@ -357,11 +357,15 @@ Scope boundary incident: the live Kiro subagent was observed running `rm -f /tmp
 
 The resumed coordinator reported that it could not inspect the cancelled subagent's trace or establish the origin or previous existence of /tmp/x. It recorded a cancelled host call and a quiet file-mtime window, then invoked `team_flow.py retry ... --confirmed-stopped` while explicitly saying termination was inferred rather than observed. A quiet window is not itself proof that a writer has stopped; this attempt does not establish robust cancellation or recovery enforcement. Kiro was directed to use project-local scratch for subsequent work, and an exact read-only `stat` pattern was allowed only for this session.
 
-S2-01 recovery implementation evidence was subsequently written in LoopProof and reports 139 passing tests under Python 3.12, 3.13 and 3.14 with project-local temporary files. It explicitly records unverified rollback behavior and unresolved earlier error-handling findings; the implementation was uncommitted and security/QA reviews were pending in the last observable ledger snapshot. These are reported results, not a completed story or independent sprint verification.
+S2-01 recovery implementation evidence was subsequently written in LoopProof and reports 139 passing tests under Python 3.12, 3.13 and 3.14 with project-local temporary files. An independent rerun of the 139-test suite on Python 3.14 also passed. The report explicitly records unverified rollback behavior and unresolved earlier error-handling findings; the implementation was uncommitted and security/QA reviews were pending at this checkpoint. These are bounded test results, not a completed story or independent sprint verification.
 
 At the next read-only ledger snapshot S2-01-impl was recorded complete and S2-01-sec in progress; QA and the rest of Sprint 2 were still pending. The Kiro window then became inaccessible to computer use, although the process remained running. No final S2-01 security or QA verdict is claimed.
 
+The Kiro window became available again. S2-01 was committed as 8465a8e in LoopProof; its security report records a scoped PASS with three open LOW findings, including tracebacks for invalid bytes and a locked database. Semgrep and Bandit were unavailable, and the report did not scan Git history or staged content. The QA subagent subsequently started and requested approval to run the local test suite, but computer use could no longer interact with the Kiro window. No QA verdict or local story check is established at this checkpoint.
+
 Hosted framework verification: GitHub Actions run https://github.com/supersaiyane/loopEngineering/actions/runs/46670114546 passed validation/tests, secrets and the declared test-dependency audit for root commit 152bf429fa9f5349ca84807196bb991e85666636. This is bounded to that commit and workflow; it is not a live sprint, Jira, deployment or comprehensive vulnerability assessment.
+
+The same hosted workflow also passed for root commit 103e0c72a7baec78e6e59786ca103ddbdbc13cb9: https://github.com/supersaiyane/loopEngineering/actions/runs/46670415615. Later documentation changes are not covered by that run.
 
 FINAL STATUS TABLE — ROOT FRAMEWORK — last checked 2026-12-01
 
