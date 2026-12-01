@@ -367,11 +367,13 @@ After Kiro access resumed, S2-01 QA wrote a scoped PASS report and reran 139 tes
 
 At the latest observation the Kiro UI still showed the QA subagent as working without a completed coordinator handoff, and the QA report and ledger had not changed for several minutes. No cancellation or writer termination was established. The report is preserved and Sprint 2 remains open.
 
+2026-12-02 observation: the session later progressed. Kiro reported S2-01 done and verified; the saved story-check evidence records exit 0 for 139 tests at LoopProof commit 8465a8e, and the ledger records the QA handoff complete. The local tracker records S2-02 In Progress, and Kiro shows its engineer working on the per-workspace summary. Its implementation has uncommitted changes and no S2-02 completion or QA evidence yet. The UI also displayed a warning that the model response paused unexpectedly, so ongoing progress is not assured. The earlier S2-01 QA and security findings remain open; no second-sprint closure, external Jira synchronization or deployment is claimed.
+
 Hosted framework verification: GitHub Actions run https://github.com/supersaiyane/loopEngineering/actions/runs/46670114546 passed validation/tests, secrets and the declared test-dependency audit for root commit 152bf429fa9f5349ca84807196bb991e85666636. This is bounded to that commit and workflow; it is not a live sprint, Jira, deployment or comprehensive vulnerability assessment.
 
 The same hosted workflow also passed for root commit 103e0c72a7baec78e6e59786ca103ddbdbc13cb9: https://github.com/supersaiyane/loopEngineering/actions/runs/46670415615. Later documentation changes are not covered by that run.
 
-FINAL STATUS TABLE — ROOT FRAMEWORK — last checked 2026-12-01
+FINAL STATUS TABLE — ROOT FRAMEWORK — last checked 2026-12-02
 
 Status key: COMPLETE = stated scope verified; PARTIAL = implementation exists but full outcome is unfinished or unverified; BLOCKED = external dependency prevents progress; PENDING = not completed. Test-project artifacts are historical evidence only.
 
@@ -401,7 +403,7 @@ Status key: COMPLETE = stated scope verified; PARTIAL = implementation exists bu
 | F02 | Foundation and sprint gate order | PARTIAL | Instructions separate foundation gate from post-plan checks; LoopProof preserved two RED reviews and then an advisory GREEN before planning | The gate is prompt-based; complete host compliance and formal approval are not established. |
 | F03 | DevOps and image scans | PARTIAL | Scoped Compose build and Trivy scan executed in disposable fixture | Remaining image findings, project coverage and actual CI unresolved. |
 | F04 | Foundation and sprint planning | PARTIAL | LoopProof has foundation documents, two recorded RED reviews followed by an advisory GREEN, and plans for two sprints | Prompt review is not a technical gate; correctness, formal approval and implementation remain subject to review. |
-| F05 | Two-sprint verification | PARTIAL | Kiro reported local Sprint 1 check-sprint passed and committed its closure as f4b67de; Sprint 2 S2-01 has scoped security and QA reports | Sprint 2 closure and independent two-sprint verification remain outstanding; two QA boundary mutants survived, security findings remain, Python 3.9 failed and runtime support is bounded. |
+| F05 | Two-sprint verification | PARTIAL | Sprint 1 local closure passed; S2-01 has scoped reviews and saved 139-test story-check evidence; S2-02 is in progress | S2-02 review and Sprint 2 closure remain outstanding; two QA boundary mutants survived, security findings remain, Python 3.9 failed and runtime support is bounded. |
 | F06 | Offline framework checks | COMPLETE | 129 tests and offline contract validation passed locally on 2026-11-25; hosted checks passed for 832aa02 | Offline and hosted checks do not establish live host or external integrations. |
 | F07 | Framework commit and push | COMPLETE | Framework commit 29c4a20 was pushed and verified; hosted checks passed for that revision | Unrelated pre-existing changes and test-project files remain outside the focused commits. |
 | F08 | Docker runtime access | COMPLETE | Docker version, Compose build/run and disposable PostgreSQL succeeded | This verifies current local access only; no deployment or clean image implied. |
