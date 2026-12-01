@@ -489,6 +489,11 @@ mapping and live import validation; native Jira history, duplicate handling on
 manual import, and automated synchronization are not yet supported. See the
 [tracking contract](kiro/steering/sprint-tracking-contract.md).
 
+Sprint reports update their own rows in the standard baseline and discipline
+dashboard tables. Story counts describe local tracker records; other metrics
+remain unknown until supported by evidence. Custom tables and manually written
+rows for the same sprint are preserved.
+
 For example, to retain local history and prepare a Jira-oriented JSON file:
 
 ```bash

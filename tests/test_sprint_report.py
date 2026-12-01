@@ -8,6 +8,78 @@ SCRIPT = Path(__file__).resolve().parents[1] / 'scripts/sprint_report.py'
 
 
 class SprintReportTests(unittest.TestCase):
+    def test_bootstrap_dashboard_tables_show_local_story_counts_across_sprints(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            out = root / 'docs/reports'
+            out.mkdir(parents=True)
+            (out / 'baseline.md').write_text(
+                '# Baseline\n\n| Sprint | Completion | QA PASS | Git Commits | Tracker | Memory | Grade |\n'
+                '|--------|-----------|---------|-------------|---------|--------|-------|\n'
+                '| (populated by SM-RETRO after each sprint) | | | | | | |\n')
+            (out / 'discipline-dashboard.md').write_text(
+                '# Dashboard\n\n| Sprint | Stories Done | Velocity | QA PASS | Git Commits | Tracker Updates | Memory Writes | Grade |\n'
+                '|--------|-------------|---------|---------|-------------|-----------------|---------------|-------|\n\n'
+                '*(Appended by SM-RETRO at end of each sprint)*\n')
+            for sprint, status in ((1, 'Done'), (2, 'In Progress')):
+                folder = root / f'docs/sprint-{sprint}'
+                (folder / 'stories').mkdir(parents=True)
+                (folder / 'jira').mkdir()
+                story = f'S{sprint}-01'
+                (folder / 'stories' / f'{story}.md').write_text('# Story\n')
+                (folder / 'jira' / f'{story}.local.json').write_text(json.dumps(
+                    {'story_id': story, 'status': status, 'sync_state': 'pending'}))
+                result = subprocess.run(['python3', str(SCRIPT), '--root', str(root), str(sprint)], text=True, capture_output=True)
+                self.assertEqual(result.returncode, 0, result.stderr)
+            result = subprocess.run(['python3', str(SCRIPT), '--root', str(root), '1'], text=True, capture_output=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            for name in ('baseline.md', 'discipline-dashboard.md'):
+                content = (out / name).read_text()
+                self.assertIn('| 1 | 1 / 1 local Done |', content)
+                self.assertIn('| 2 | 0 / 1 local Done |', content)
+                self.assertEqual(content.count('sprint-report-row-1'), 1)
+                self.assertIn('Unknown', content)
+                self.assertNotIn('populated by SM-RETRO', content)
+            record = root / 'docs/sprint-1/jira/S1-01.local.json'
+            record.write_text(json.dumps({'story_id': 'S1-01', 'status': 'Blocked', 'sync_state': 'pending'}))
+            result = subprocess.run(['python3', str(SCRIPT), '--root', str(root), '1'], text=True, capture_output=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            for name in ('baseline.md', 'discipline-dashboard.md'):
+                content = (out / name).read_text()
+                self.assertIn('| 1 | 0 / 1 local Done |', content)
+                self.assertIn('| 2 | 0 / 1 local Done |', content)
+                self.assertEqual(content.count('sprint-report-row-1'), 1)
+            for name in ('baseline.md', 'discipline-dashboard.md'):
+                path = out / name
+                lines = path.read_text().splitlines(keepends=True)
+                index = next(i for i, line in enumerate(lines) if 'sprint-report-row-1' in line)
+                lines[index] = lines[index].replace('Unknown', 'Reviewed by the team', 1)
+                path.write_text(''.join(lines))
+            result = subprocess.run(['python3', str(SCRIPT), '--root', str(root), '1'], text=True, capture_output=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            for name in ('baseline.md', 'discipline-dashboard.md'):
+                content = (out / name).read_text()
+                self.assertIn('Reviewed by the team', content)
+                self.assertEqual(content.count('sprint-report-row-1'), 1)
+
+    def test_project_authored_dashboard_row_is_preserved(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folder = root / 'docs/sprint-1/stories'
+            folder.mkdir(parents=True)
+            (folder / 'S1-01.md').write_text('# Story\n')
+            out = root / 'docs/reports'
+            out.mkdir(parents=True)
+            original_row = '| 1 | Reviewed by the team | private note |\n'
+            (out / 'baseline.md').write_text(
+                '# Baseline\n\n| Sprint | Completion | QA PASS | Git Commits | Tracker | Memory | Grade |\n'
+                '|--------|-----------|---------|-------------|---------|--------|-------|\n' + original_row)
+            result = subprocess.run(['python3', str(SCRIPT), '--root', str(root), '1'], text=True, capture_output=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            content = (out / 'baseline.md').read_text()
+            self.assertIn(original_row, content)
+            self.assertNotIn('sprint-report-row-1', content)
+
     def test_project_without_repository_does_not_report_parent_history(self):
         with tempfile.TemporaryDirectory() as tmp:
             parent = Path(tmp)
