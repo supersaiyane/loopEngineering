@@ -365,6 +365,8 @@ The Kiro window became available again. S2-01 was committed as 8465a8e in LoopPr
 
 After Kiro access resumed, S2-01 QA wrote a scoped PASS report and reran 139 tests on Python 3.14.7. Its mutation report says 24 of 27 mutants were caught, including X7 and X9; G2 and G3 survived and expose missing tests at SQLite's integer boundaries, while E1 is classified by the reviewer as equivalent. The reviewer also recorded other documentation/process limitations and did not re-verify the inherited security findings. This is a QA report, not proof of Sprint 2 closure or a comprehensive security pass.
 
+At the latest observation the Kiro UI still showed the QA subagent as working without a completed coordinator handoff, and the QA report and ledger had not changed for several minutes. No cancellation or writer termination was established. The report is preserved and Sprint 2 remains open.
+
 Hosted framework verification: GitHub Actions run https://github.com/supersaiyane/loopEngineering/actions/runs/46670114546 passed validation/tests, secrets and the declared test-dependency audit for root commit 152bf429fa9f5349ca84807196bb991e85666636. This is bounded to that commit and workflow; it is not a live sprint, Jira, deployment or comprehensive vulnerability assessment.
 
 The same hosted workflow also passed for root commit 103e0c72a7baec78e6e59786ca103ddbdbc13cb9: https://github.com/supersaiyane/loopEngineering/actions/runs/46670415615. Later documentation changes are not covered by that run.
