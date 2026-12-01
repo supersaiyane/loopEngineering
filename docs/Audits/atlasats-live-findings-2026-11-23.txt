@@ -359,6 +359,10 @@ The resumed coordinator reported that it could not inspect the cancelled subagen
 
 S2-01 recovery implementation evidence was subsequently written in LoopProof and reports 139 passing tests under Python 3.12, 3.13 and 3.14 with project-local temporary files. It explicitly records unverified rollback behavior and unresolved earlier error-handling findings; the implementation was uncommitted and security/QA reviews were pending in the last observable ledger snapshot. These are reported results, not a completed story or independent sprint verification.
 
+At the next read-only ledger snapshot S2-01-impl was recorded complete and S2-01-sec in progress; QA and the rest of Sprint 2 were still pending. The Kiro window then became inaccessible to computer use, although the process remained running. No final S2-01 security or QA verdict is claimed.
+
+Hosted framework verification: GitHub Actions run https://github.com/supersaiyane/loopEngineering/actions/runs/46670114546 passed validation/tests, secrets and the declared test-dependency audit for root commit 152bf429fa9f5349ca84807196bb991e85666636. This is bounded to that commit and workflow; it is not a live sprint, Jira, deployment or comprehensive vulnerability assessment.
+
 FINAL STATUS TABLE — ROOT FRAMEWORK — last checked 2026-12-01
 
 Status key: COMPLETE = stated scope verified; PARTIAL = implementation exists but full outcome is unfinished or unverified; BLOCKED = external dependency prevents progress; PENDING = not completed. Test-project artifacts are historical evidence only.
