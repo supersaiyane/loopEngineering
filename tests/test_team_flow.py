@@ -111,6 +111,11 @@ class TeamFlowTests(unittest.TestCase):
         self.assertEqual(self.flow('complete', 'design', '--role', 'architect', '--summary', 'ready').returncode, 0)
         state = json.loads((self.root / '.loop/team-flow.json').read_text())
         self.assertEqual([e['action'] for e in state['events']], ['init', 'start', 'block', 'retry', 'start', 'complete'])
+        retry = next(event for event in state['events'] if event['action'] == 'retry')
+        self.assertIn('earlier_attempt_stop_claimed', retry)
+        self.assertTrue(retry['earlier_attempt_stop_claimed'])
+        self.assertFalse(retry['termination_verified_by_tool'])
+        self.assertNotIn('earlier_attempt_confirmed_stopped', retry)
 
     def test_status_identifies_old_in_progress_tasks_without_mutating_state(self):
         self.assertEqual(self.flow('init', 'team-plan.json').returncode, 0)

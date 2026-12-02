@@ -78,6 +78,10 @@ agent. Inspect the host and preserve partial output before retrying. Only after
 confirming the earlier attempt has stopped, use `retry TASK --role ROLE --reason
 'evidence of termination' --confirmed-stopped`, then start the task again. Never
 start a second writer while the earlier attempt may still be active.
+The flag is the caller's claim; the ledger cannot inspect or verify host
+termination. New retry events record `termination_verified_by_tool: false`.
+Older `earlier_attempt_confirmed_stopped` fields are also caller claims, not
+proof. A quiet file or an elapsed timeout is insufficient evidence of termination.
 Follow the sprint tracking contract separately; this ledger does not replace it.
 
 ---

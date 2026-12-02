@@ -128,7 +128,7 @@ def main():
             p.add_argument('--reason', required=True)
         if action == 'retry':
             p.add_argument('--confirmed-stopped', action='store_true', required=True,
-                           help='Claim that the earlier host attempt is no longer running; verify it first')
+                           help='Caller claims the earlier attempt stopped; this tool cannot verify the host')
     args = parser.parse_args()
     root = args.root.resolve(strict=True)
     state_path = project_file(root, '.loop/team-flow.json')
@@ -191,7 +191,7 @@ def main():
                     fail('Only a blocked task can be retried with a reason')
                 task['status'] = 'pending'
                 details = {'action': 'retry', 'task': args.task, 'role': args.role, 'summary': args.reason,
-                           'earlier_attempt_confirmed_stopped': True}
+                           'earlier_attempt_stop_claimed': True, 'termination_verified_by_tool': False}
             else:
                 if task['status'] != 'in_progress' or not args.summary.strip():
                     fail('Task must be in progress and have a nonempty summary')
