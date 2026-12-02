@@ -1,0 +1,2267 @@
+{
+  "kind": "synthetic fixture; not a user application or production scan",
+  "generated_at": "2026-12-02T06:45:16.920398+00:00",
+  "image": "python:3.11-slim",
+  "local_image_id": "sha256:6f31d6e9ba2b0a787a3f81c37b004155b87b9efa1b771182bd550c1615745be5",
+  "scanner_database": {
+    "status": "current",
+    "updated_at": "2026-12-02T01:05:16.495951898Z",
+    "scanner_version": "0.74.0"
+  },
+  "manifest": "requests==2.31.0 (synthetic fixture)",
+  "exit_code": 1,
+  "status": "blocked",
+  "coverage_failures": [],
+  "secret_scan_requested": true,
+  "redacted_secret_findings": [],
+  "findings": [
+    {
+      "scope": "Dependencies",
+      "id": "CVE-2024-35195",
+      "severity": "MEDIUM",
+      "package": "requests",
+      "installed": "2.31.0",
+      "fixed": "2.32.0"
+    },
+    {
+      "scope": "Dependencies",
+      "id": "CVE-2024-47081",
+      "severity": "MEDIUM",
+      "package": "requests",
+      "installed": "2.31.0",
+      "fixed": "2.32.4"
+    },
+    {
+      "scope": "Dependencies",
+      "id": "CVE-2026-25645",
+      "severity": "MEDIUM",
+      "package": "requests",
+      "installed": "2.31.0",
+      "fixed": "2.33.0"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-109518",
+      "severity": "HIGH",
+      "package": "apt",
+      "installed": "3.0.3",
+      "fixed": "3.0.4"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2011-3374",
+      "severity": "LOW",
+      "package": "apt",
+      "installed": "3.0.3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "TEMP-0841856-B18BAF",
+      "severity": "LOW",
+      "package": "bash",
+      "installed": "5.2.37-2+b10",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-76642",
+      "severity": "HIGH",
+      "package": "bsdutils",
+      "installed": "1:2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-78408",
+      "severity": "HIGH",
+      "package": "bsdutils",
+      "installed": "1:2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-78409",
+      "severity": "HIGH",
+      "package": "bsdutils",
+      "installed": "1:2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-78410",
+      "severity": "HIGH",
+      "package": "bsdutils",
+      "installed": "1:2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-3184",
+      "severity": "MEDIUM",
+      "package": "bsdutils",
+      "installed": "1:2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2022-0563",
+      "severity": "LOW",
+      "package": "bsdutils",
+      "installed": "1:2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "DSA-6572-1",
+      "severity": "UNKNOWN",
+      "package": "ca-certificates",
+      "installed": "20250419",
+      "fixed": "20250419+deb13u1"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2017-18018",
+      "severity": "LOW",
+      "package": "coreutils",
+      "installed": "9.7-3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2025-5278",
+      "severity": "LOW",
+      "package": "coreutils",
+      "installed": "9.7-3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-56391",
+      "severity": "LOW",
+      "package": "coreutils",
+      "installed": "9.7-3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-56392",
+      "severity": "LOW",
+      "package": "coreutils",
+      "installed": "9.7-3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-102473",
+      "severity": "LOW",
+      "package": "dash",
+      "installed": "0.5.12-12",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-102474",
+      "severity": "LOW",
+      "package": "dash",
+      "installed": "0.5.12-12",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-53910",
+      "severity": "LOW",
+      "package": "diffutils",
+      "installed": "1:3.10-4",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-91094",
+      "severity": "UNKNOWN",
+      "package": "dpkg",
+      "installed": "1.22.22",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-102010",
+      "severity": "MEDIUM",
+      "package": "gcc-14-base",
+      "installed": "14.2.0-19",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-114690",
+      "severity": "MEDIUM",
+      "package": "gcc-14-base",
+      "installed": "14.2.0-19",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-114691",
+      "severity": "MEDIUM",
+      "package": "gcc-14-base",
+      "installed": "14.2.0-19",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-115455",
+      "severity": "MEDIUM",
+      "package": "gcc-14-base",
+      "installed": "14.2.0-19",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-125709",
+      "severity": "MEDIUM",
+      "package": "gcc-14-base",
+      "installed": "14.2.0-19",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-95619",
+      "severity": "MEDIUM",
+      "package": "gcc-14-base",
+      "installed": "14.2.0-19",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-115456",
+      "severity": "LOW",
+      "package": "gcc-14-base",
+      "installed": "14.2.0-19",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-54369",
+      "severity": "HIGH",
+      "package": "libacl1",
+      "installed": "2.3.2-2+b1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-54370",
+      "severity": "MEDIUM",
+      "package": "libacl1",
+      "installed": "2.3.2-2+b1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-109518",
+      "severity": "HIGH",
+      "package": "libapt-pkg7.0",
+      "installed": "3.0.3",
+      "fixed": "3.0.4"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2011-3374",
+      "severity": "LOW",
+      "package": "libapt-pkg7.0",
+      "installed": "3.0.3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-54371",
+      "severity": "MEDIUM",
+      "package": "libattr1",
+      "installed": "1:2.5.2-3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-76642",
+      "severity": "HIGH",
+      "package": "libblkid1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-78408",
+      "severity": "HIGH",
+      "package": "libblkid1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-78409",
+      "severity": "HIGH",
+      "package": "libblkid1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-78410",
+      "severity": "HIGH",
+      "package": "libblkid1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-3184",
+      "severity": "MEDIUM",
+      "package": "libblkid1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2022-0563",
+      "severity": "LOW",
+      "package": "libblkid1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-42250",
+      "severity": "MEDIUM",
+      "package": "libbz2-1.0",
+      "installed": "1.0.8-6",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-115819",
+      "severity": "MEDIUM",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u4",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-121757",
+      "severity": "MEDIUM",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u4",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-121758",
+      "severity": "MEDIUM",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u4",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-124024",
+      "severity": "MEDIUM",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u4",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-18374",
+      "severity": "MEDIUM",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u4",
+      "fixed": "2.41-12+deb13u5"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-19499",
+      "severity": "MEDIUM",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u4",
+      "fixed": "2.41-12+deb13u5"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-19542",
+      "severity": "MEDIUM",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u4",
+      "fixed": "2.41-12+deb13u5"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-5435",
+      "severity": "MEDIUM",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u4",
+      "fixed": "2.41-12+deb13u5"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-6238",
+      "severity": "MEDIUM",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u4",
+      "fixed": "2.41-12+deb13u5"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-6368",
+      "severity": "MEDIUM",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u4",
+      "fixed": "2.41-12+deb13u5"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-6791",
+      "severity": "MEDIUM",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u4",
+      "fixed": "2.41-12+deb13u5"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-77117",
+      "severity": "MEDIUM",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u4",
+      "fixed": "2.41-12+deb13u5"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-80489",
+      "severity": "MEDIUM",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u4",
+      "fixed": "2.41-12+deb13u5"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-84243",
+      "severity": "MEDIUM",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u4",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-8674",
+      "severity": "MEDIUM",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u4",
+      "fixed": "2.41-12+deb13u5"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-86805",
+      "severity": "MEDIUM",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u4",
+      "fixed": "2.41-12+deb13u5"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-89092",
+      "severity": "MEDIUM",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u4",
+      "fixed": "2.41-12+deb13u5"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-95818",
+      "severity": "MEDIUM",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u4",
+      "fixed": "2.41-12+deb13u5"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2010-4756",
+      "severity": "LOW",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u4",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2018-20796",
+      "severity": "LOW",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u4",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2019-1010022",
+      "severity": "LOW",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u4",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2019-1010023",
+      "severity": "LOW",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u4",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2019-1010024",
+      "severity": "LOW",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u4",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2019-1010025",
+      "severity": "LOW",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u4",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2019-9192",
+      "severity": "LOW",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u4",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-100290",
+      "severity": "LOW",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u4",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-126765",
+      "severity": "LOW",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u4",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-97399",
+      "severity": "LOW",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u4",
+      "fixed": "2.41-12+deb13u5"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-115819",
+      "severity": "MEDIUM",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u4",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-121757",
+      "severity": "MEDIUM",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u4",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-121758",
+      "severity": "MEDIUM",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u4",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-124024",
+      "severity": "MEDIUM",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u4",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-18374",
+      "severity": "MEDIUM",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u4",
+      "fixed": "2.41-12+deb13u5"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-19499",
+      "severity": "MEDIUM",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u4",
+      "fixed": "2.41-12+deb13u5"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-19542",
+      "severity": "MEDIUM",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u4",
+      "fixed": "2.41-12+deb13u5"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-5435",
+      "severity": "MEDIUM",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u4",
+      "fixed": "2.41-12+deb13u5"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-6238",
+      "severity": "MEDIUM",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u4",
+      "fixed": "2.41-12+deb13u5"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-6368",
+      "severity": "MEDIUM",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u4",
+      "fixed": "2.41-12+deb13u5"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-6791",
+      "severity": "MEDIUM",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u4",
+      "fixed": "2.41-12+deb13u5"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-77117",
+      "severity": "MEDIUM",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u4",
+      "fixed": "2.41-12+deb13u5"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-80489",
+      "severity": "MEDIUM",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u4",
+      "fixed": "2.41-12+deb13u5"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-84243",
+      "severity": "MEDIUM",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u4",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-8674",
+      "severity": "MEDIUM",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u4",
+      "fixed": "2.41-12+deb13u5"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-86805",
+      "severity": "MEDIUM",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u4",
+      "fixed": "2.41-12+deb13u5"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-89092",
+      "severity": "MEDIUM",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u4",
+      "fixed": "2.41-12+deb13u5"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-95818",
+      "severity": "MEDIUM",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u4",
+      "fixed": "2.41-12+deb13u5"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2010-4756",
+      "severity": "LOW",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u4",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2018-20796",
+      "severity": "LOW",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u4",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2019-1010022",
+      "severity": "LOW",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u4",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2019-1010023",
+      "severity": "LOW",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u4",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2019-1010024",
+      "severity": "LOW",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u4",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2019-1010025",
+      "severity": "LOW",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u4",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2019-9192",
+      "severity": "LOW",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u4",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-100290",
+      "severity": "LOW",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u4",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-126765",
+      "severity": "LOW",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u4",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-97399",
+      "severity": "LOW",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u4",
+      "fixed": "2.41-12+deb13u5"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-102010",
+      "severity": "MEDIUM",
+      "package": "libgcc-s1",
+      "installed": "14.2.0-19",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-114690",
+      "severity": "MEDIUM",
+      "package": "libgcc-s1",
+      "installed": "14.2.0-19",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-114691",
+      "severity": "MEDIUM",
+      "package": "libgcc-s1",
+      "installed": "14.2.0-19",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-115455",
+      "severity": "MEDIUM",
+      "package": "libgcc-s1",
+      "installed": "14.2.0-19",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-125709",
+      "severity": "MEDIUM",
+      "package": "libgcc-s1",
+      "installed": "14.2.0-19",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-95619",
+      "severity": "MEDIUM",
+      "package": "libgcc-s1",
+      "installed": "14.2.0-19",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-115456",
+      "severity": "LOW",
+      "package": "libgcc-s1",
+      "installed": "14.2.0-19",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-76642",
+      "severity": "HIGH",
+      "package": "liblastlog2-2",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-78408",
+      "severity": "HIGH",
+      "package": "liblastlog2-2",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-78409",
+      "severity": "HIGH",
+      "package": "liblastlog2-2",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-78410",
+      "severity": "HIGH",
+      "package": "liblastlog2-2",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-3184",
+      "severity": "MEDIUM",
+      "package": "liblastlog2-2",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2022-0563",
+      "severity": "LOW",
+      "package": "liblastlog2-2",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "DSA-6549-1",
+      "severity": "UNKNOWN",
+      "package": "liblzma5",
+      "installed": "5.8.1-1+deb13u1",
+      "fixed": "5.8.1-1+deb13u2"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "TEMP-1147318-639065",
+      "severity": "UNKNOWN",
+      "package": "liblzma5",
+      "installed": "5.8.1-1+deb13u1",
+      "fixed": "5.8.1-1+deb13u2"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-76642",
+      "severity": "HIGH",
+      "package": "libmount1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-78408",
+      "severity": "HIGH",
+      "package": "libmount1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-78409",
+      "severity": "HIGH",
+      "package": "libmount1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-78410",
+      "severity": "HIGH",
+      "package": "libmount1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-3184",
+      "severity": "MEDIUM",
+      "package": "libmount1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2022-0563",
+      "severity": "LOW",
+      "package": "libmount1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2025-69720",
+      "severity": "HIGH",
+      "package": "libncursesw6",
+      "installed": "6.5+20250216-2",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2025-6141",
+      "severity": "LOW",
+      "package": "libncursesw6",
+      "installed": "6.5+20250216-2",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-54411",
+      "severity": "MEDIUM",
+      "package": "libpam-modules",
+      "installed": "1.7.0-5",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-137898",
+      "severity": "LOW",
+      "package": "libpam-modules",
+      "installed": "1.7.0-5",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-54411",
+      "severity": "MEDIUM",
+      "package": "libpam-modules-bin",
+      "installed": "1.7.0-5",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-137898",
+      "severity": "LOW",
+      "package": "libpam-modules-bin",
+      "installed": "1.7.0-5",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-54411",
+      "severity": "MEDIUM",
+      "package": "libpam-runtime",
+      "installed": "1.7.0-5",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-137898",
+      "severity": "LOW",
+      "package": "libpam-runtime",
+      "installed": "1.7.0-5",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-54411",
+      "severity": "MEDIUM",
+      "package": "libpam0g",
+      "installed": "1.7.0-5",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-137898",
+      "severity": "LOW",
+      "package": "libpam0g",
+      "installed": "1.7.0-5",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-103111",
+      "severity": "HIGH",
+      "package": "libpcre2-8-0",
+      "installed": "10.46-1~deb13u2",
+      "fixed": "10.46-1~deb13u3"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "TEMP-0000000-402D17",
+      "severity": "UNKNOWN",
+      "package": "libseccomp2",
+      "installed": "2.6.0-2",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "TEMP-0000000-414660",
+      "severity": "UNKNOWN",
+      "package": "libseccomp2",
+      "installed": "2.6.0-2",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "TEMP-0000000-43231F",
+      "severity": "UNKNOWN",
+      "package": "libseccomp2",
+      "installed": "2.6.0-2",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "TEMP-0000000-AE2C66",
+      "severity": "UNKNOWN",
+      "package": "libseccomp2",
+      "installed": "2.6.0-2",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "TEMP-0000000-ED49F3",
+      "severity": "UNKNOWN",
+      "package": "libseccomp2",
+      "installed": "2.6.0-2",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "TEMP-0000000-F88C7E",
+      "severity": "UNKNOWN",
+      "package": "libseccomp2",
+      "installed": "2.6.0-2",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "TEMP-0000000-FCA4C0",
+      "severity": "UNKNOWN",
+      "package": "libseccomp2",
+      "installed": "2.6.0-2",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-76642",
+      "severity": "HIGH",
+      "package": "libsmartcols1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-78408",
+      "severity": "HIGH",
+      "package": "libsmartcols1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-78409",
+      "severity": "HIGH",
+      "package": "libsmartcols1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-78410",
+      "severity": "HIGH",
+      "package": "libsmartcols1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-3184",
+      "severity": "MEDIUM",
+      "package": "libsmartcols1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2022-0563",
+      "severity": "LOW",
+      "package": "libsmartcols1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-119373",
+      "severity": "HIGH",
+      "package": "libsqlite3-0",
+      "installed": "3.46.1-7+deb13u2",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-119374",
+      "severity": "HIGH",
+      "package": "libsqlite3-0",
+      "installed": "3.46.1-7+deb13u2",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-119379",
+      "severity": "HIGH",
+      "package": "libsqlite3-0",
+      "installed": "3.46.1-7+deb13u2",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-119371",
+      "severity": "MEDIUM",
+      "package": "libsqlite3-0",
+      "installed": "3.46.1-7+deb13u2",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-119372",
+      "severity": "MEDIUM",
+      "package": "libsqlite3-0",
+      "installed": "3.46.1-7+deb13u2",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-119375",
+      "severity": "MEDIUM",
+      "package": "libsqlite3-0",
+      "installed": "3.46.1-7+deb13u2",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-119376",
+      "severity": "MEDIUM",
+      "package": "libsqlite3-0",
+      "installed": "3.46.1-7+deb13u2",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-119378",
+      "severity": "MEDIUM",
+      "package": "libsqlite3-0",
+      "installed": "3.46.1-7+deb13u2",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-119591",
+      "severity": "MEDIUM",
+      "package": "libsqlite3-0",
+      "installed": "3.46.1-7+deb13u2",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-50812",
+      "severity": "MEDIUM",
+      "package": "libsqlite3-0",
+      "installed": "3.46.1-7+deb13u2",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-50813",
+      "severity": "MEDIUM",
+      "package": "libsqlite3-0",
+      "installed": "3.46.1-7+deb13u2",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2021-45346",
+      "severity": "LOW",
+      "package": "libsqlite3-0",
+      "installed": "3.46.1-7+deb13u2",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2025-70873",
+      "severity": "LOW",
+      "package": "libsqlite3-0",
+      "installed": "3.46.1-7+deb13u2",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-119377",
+      "severity": "LOW",
+      "package": "libsqlite3-0",
+      "installed": "3.46.1-7+deb13u2",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-107494",
+      "severity": "HIGH",
+      "package": "libssl3t64",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-124709",
+      "severity": "HIGH",
+      "package": "libssl3t64",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-107496",
+      "severity": "MEDIUM",
+      "package": "libssl3t64",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-121482",
+      "severity": "MEDIUM",
+      "package": "libssl3t64",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-35190",
+      "severity": "MEDIUM",
+      "package": "libssl3t64",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-84786",
+      "severity": "MEDIUM",
+      "package": "libssl3t64",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-95690",
+      "severity": "MEDIUM",
+      "package": "libssl3t64",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-95691",
+      "severity": "MEDIUM",
+      "package": "libssl3t64",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-95692",
+      "severity": "MEDIUM",
+      "package": "libssl3t64",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-107493",
+      "severity": "LOW",
+      "package": "libssl3t64",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-121481",
+      "severity": "LOW",
+      "package": "libssl3t64",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-84785",
+      "severity": "LOW",
+      "package": "libssl3t64",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-88822",
+      "severity": "LOW",
+      "package": "libssl3t64",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-88823",
+      "severity": "LOW",
+      "package": "libssl3t64",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-120666",
+      "severity": "UNKNOWN",
+      "package": "libssl3t64",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-102010",
+      "severity": "MEDIUM",
+      "package": "libstdc++6",
+      "installed": "14.2.0-19",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-114690",
+      "severity": "MEDIUM",
+      "package": "libstdc++6",
+      "installed": "14.2.0-19",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-114691",
+      "severity": "MEDIUM",
+      "package": "libstdc++6",
+      "installed": "14.2.0-19",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-115455",
+      "severity": "MEDIUM",
+      "package": "libstdc++6",
+      "installed": "14.2.0-19",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-125709",
+      "severity": "MEDIUM",
+      "package": "libstdc++6",
+      "installed": "14.2.0-19",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-95619",
+      "severity": "MEDIUM",
+      "package": "libstdc++6",
+      "installed": "14.2.0-19",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-115456",
+      "severity": "LOW",
+      "package": "libstdc++6",
+      "installed": "14.2.0-19",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-16742",
+      "severity": "HIGH",
+      "package": "libsystemd0",
+      "installed": "257.13-1~deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-15059",
+      "severity": "MEDIUM",
+      "package": "libsystemd0",
+      "installed": "257.13-1~deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2013-4392",
+      "severity": "LOW",
+      "package": "libsystemd0",
+      "installed": "257.13-1~deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2023-31437",
+      "severity": "LOW",
+      "package": "libsystemd0",
+      "installed": "257.13-1~deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2023-31438",
+      "severity": "LOW",
+      "package": "libsystemd0",
+      "installed": "257.13-1~deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2023-31439",
+      "severity": "LOW",
+      "package": "libsystemd0",
+      "installed": "257.13-1~deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2025-69720",
+      "severity": "HIGH",
+      "package": "libtinfo6",
+      "installed": "6.5+20250216-2",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2025-6141",
+      "severity": "LOW",
+      "package": "libtinfo6",
+      "installed": "6.5+20250216-2",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-16742",
+      "severity": "HIGH",
+      "package": "libudev1",
+      "installed": "257.13-1~deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-15059",
+      "severity": "MEDIUM",
+      "package": "libudev1",
+      "installed": "257.13-1~deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2013-4392",
+      "severity": "LOW",
+      "package": "libudev1",
+      "installed": "257.13-1~deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2023-31437",
+      "severity": "LOW",
+      "package": "libudev1",
+      "installed": "257.13-1~deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2023-31438",
+      "severity": "LOW",
+      "package": "libudev1",
+      "installed": "257.13-1~deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2023-31439",
+      "severity": "LOW",
+      "package": "libudev1",
+      "installed": "257.13-1~deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-76642",
+      "severity": "HIGH",
+      "package": "libuuid1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-78408",
+      "severity": "HIGH",
+      "package": "libuuid1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-78409",
+      "severity": "HIGH",
+      "package": "libuuid1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-78410",
+      "severity": "HIGH",
+      "package": "libuuid1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-3184",
+      "severity": "MEDIUM",
+      "package": "libuuid1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2022-0563",
+      "severity": "LOW",
+      "package": "libuuid1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-124851",
+      "severity": "HIGH",
+      "package": "libzstd1",
+      "installed": "1.5.7+dfsg-1",
+      "fixed": "1.5.7+dfsg-1+deb13u1"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-76642",
+      "severity": "HIGH",
+      "package": "login",
+      "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-78408",
+      "severity": "HIGH",
+      "package": "login",
+      "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-78409",
+      "severity": "HIGH",
+      "package": "login",
+      "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-78410",
+      "severity": "HIGH",
+      "package": "login",
+      "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-3184",
+      "severity": "MEDIUM",
+      "package": "login",
+      "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2022-0563",
+      "severity": "LOW",
+      "package": "login",
+      "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-135901",
+      "severity": "MEDIUM",
+      "package": "login.defs",
+      "installed": "1:4.17.4-2",
+      "fixed": "1:4.17.4-2+deb13u1"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2007-5686",
+      "severity": "LOW",
+      "package": "login.defs",
+      "installed": "1:4.17.4-2",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2024-56433",
+      "severity": "LOW",
+      "package": "login.defs",
+      "installed": "1:4.17.4-2",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "TEMP-0628843-DBAD28",
+      "severity": "LOW",
+      "package": "login.defs",
+      "installed": "1:4.17.4-2",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-76642",
+      "severity": "HIGH",
+      "package": "mount",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-78408",
+      "severity": "HIGH",
+      "package": "mount",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-78409",
+      "severity": "HIGH",
+      "package": "mount",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-78410",
+      "severity": "HIGH",
+      "package": "mount",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-3184",
+      "severity": "MEDIUM",
+      "package": "mount",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2022-0563",
+      "severity": "LOW",
+      "package": "mount",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2025-69720",
+      "severity": "HIGH",
+      "package": "ncurses-base",
+      "installed": "6.5+20250216-2",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2025-6141",
+      "severity": "LOW",
+      "package": "ncurses-base",
+      "installed": "6.5+20250216-2",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2025-69720",
+      "severity": "HIGH",
+      "package": "ncurses-bin",
+      "installed": "6.5+20250216-2",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2025-6141",
+      "severity": "LOW",
+      "package": "ncurses-bin",
+      "installed": "6.5+20250216-2",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-107494",
+      "severity": "HIGH",
+      "package": "openssl",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-124709",
+      "severity": "HIGH",
+      "package": "openssl",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-107496",
+      "severity": "MEDIUM",
+      "package": "openssl",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-121482",
+      "severity": "MEDIUM",
+      "package": "openssl",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-35190",
+      "severity": "MEDIUM",
+      "package": "openssl",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-84786",
+      "severity": "MEDIUM",
+      "package": "openssl",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-95690",
+      "severity": "MEDIUM",
+      "package": "openssl",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-95691",
+      "severity": "MEDIUM",
+      "package": "openssl",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-95692",
+      "severity": "MEDIUM",
+      "package": "openssl",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-107493",
+      "severity": "LOW",
+      "package": "openssl",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-121481",
+      "severity": "LOW",
+      "package": "openssl",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-84785",
+      "severity": "LOW",
+      "package": "openssl",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-88822",
+      "severity": "LOW",
+      "package": "openssl",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-88823",
+      "severity": "LOW",
+      "package": "openssl",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-120666",
+      "severity": "UNKNOWN",
+      "package": "openssl",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-107494",
+      "severity": "HIGH",
+      "package": "openssl-provider-legacy",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-124709",
+      "severity": "HIGH",
+      "package": "openssl-provider-legacy",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-107496",
+      "severity": "MEDIUM",
+      "package": "openssl-provider-legacy",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-121482",
+      "severity": "MEDIUM",
+      "package": "openssl-provider-legacy",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-35190",
+      "severity": "MEDIUM",
+      "package": "openssl-provider-legacy",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-84786",
+      "severity": "MEDIUM",
+      "package": "openssl-provider-legacy",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-95690",
+      "severity": "MEDIUM",
+      "package": "openssl-provider-legacy",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-95691",
+      "severity": "MEDIUM",
+      "package": "openssl-provider-legacy",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-95692",
+      "severity": "MEDIUM",
+      "package": "openssl-provider-legacy",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-107493",
+      "severity": "LOW",
+      "package": "openssl-provider-legacy",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-121481",
+      "severity": "LOW",
+      "package": "openssl-provider-legacy",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-84785",
+      "severity": "LOW",
+      "package": "openssl-provider-legacy",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-88822",
+      "severity": "LOW",
+      "package": "openssl-provider-legacy",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-88823",
+      "severity": "LOW",
+      "package": "openssl-provider-legacy",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-120666",
+      "severity": "UNKNOWN",
+      "package": "openssl-provider-legacy",
+      "installed": "3.5.7-1~deb13u3",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-135901",
+      "severity": "MEDIUM",
+      "package": "passwd",
+      "installed": "1:4.17.4-2",
+      "fixed": "1:4.17.4-2+deb13u1"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2007-5686",
+      "severity": "LOW",
+      "package": "passwd",
+      "installed": "1:4.17.4-2",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2024-56433",
+      "severity": "LOW",
+      "package": "passwd",
+      "installed": "1:4.17.4-2",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "TEMP-0628843-DBAD28",
+      "severity": "LOW",
+      "package": "passwd",
+      "installed": "1:4.17.4-2",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-9538",
+      "severity": "HIGH",
+      "package": "perl-base",
+      "installed": "5.40.1-6+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-15534",
+      "severity": "MEDIUM",
+      "package": "perl-base",
+      "installed": "5.40.1-6+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-82560",
+      "severity": "MEDIUM",
+      "package": "perl-base",
+      "installed": "5.40.1-6+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2011-4116",
+      "severity": "LOW",
+      "package": "perl-base",
+      "installed": "5.40.1-6+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-40558",
+      "severity": "UNKNOWN",
+      "package": "perl-base",
+      "installed": "5.40.1-6+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "TEMP-0517018-A83CE6",
+      "severity": "LOW",
+      "package": "sysvinit-utils",
+      "installed": "3.14-4",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-18477",
+      "severity": "MEDIUM",
+      "package": "tar",
+      "installed": "1.35+dfsg-3.1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-18508",
+      "severity": "MEDIUM",
+      "package": "tar",
+      "installed": "1.35+dfsg-3.1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-5704",
+      "severity": "MEDIUM",
+      "package": "tar",
+      "installed": "1.35+dfsg-3.1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2005-2541",
+      "severity": "LOW",
+      "package": "tar",
+      "installed": "1.35+dfsg-3.1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "TEMP-0290435-0B57B5",
+      "severity": "LOW",
+      "package": "tar",
+      "installed": "1.35+dfsg-3.1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-76642",
+      "severity": "HIGH",
+      "package": "util-linux",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-78408",
+      "severity": "HIGH",
+      "package": "util-linux",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-78409",
+      "severity": "HIGH",
+      "package": "util-linux",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-78410",
+      "severity": "HIGH",
+      "package": "util-linux",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-3184",
+      "severity": "MEDIUM",
+      "package": "util-linux",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2022-0563",
+      "severity": "LOW",
+      "package": "util-linux",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-85091",
+      "severity": "HIGH",
+      "package": "zlib1g",
+      "installed": "1:1.3.dfsg+really1.3.1-1+b1",
+      "fixed": "1:1.3.dfsg+really1.3.1-1+deb13u1"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-27171",
+      "severity": "MEDIUM",
+      "package": "zlib1g",
+      "installed": "1:1.3.dfsg+really1.3.1-1+b1",
+      "fixed": "1:1.3.dfsg+really1.3.1-1+deb13u1"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-23949",
+      "severity": "HIGH",
+      "package": "jaraco.context",
+      "installed": "5.3.0",
+      "fixed": "6.1.0"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2025-8869",
+      "severity": "MEDIUM",
+      "package": "pip",
+      "installed": "24.0",
+      "fixed": "25.3"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-13346",
+      "severity": "MEDIUM",
+      "package": "pip",
+      "installed": "24.0",
+      "fixed": "26.2.0"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-3219",
+      "severity": "MEDIUM",
+      "package": "pip",
+      "installed": "24.0",
+      "fixed": "26.1"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-6357",
+      "severity": "MEDIUM",
+      "package": "pip",
+      "installed": "24.0",
+      "fixed": "26.1"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-8643",
+      "severity": "MEDIUM",
+      "package": "pip",
+      "installed": "24.0",
+      "fixed": "26.1.2"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-1703",
+      "severity": "LOW",
+      "package": "pip",
+      "installed": "24.0",
+      "fixed": "26.0"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-59890",
+      "severity": "MEDIUM",
+      "package": "setuptools",
+      "installed": "79.0.1",
+      "fixed": "83.0.0"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "GHSA-xmj3-9gf7-h52w",
+      "severity": "LOW",
+      "package": "setuptools",
+      "installed": "79.0.1",
+      "fixed": "84.1.0"
+    },
+    {
+      "scope": "python:3.11-slim",
+      "id": "CVE-2026-24049",
+      "severity": "HIGH",
+      "package": "wheel",
+      "installed": "0.45.1",
+      "fixed": "0.46.2"
+    }
+  ]
+}

@@ -872,6 +872,18 @@ python3 scripts/validate-framework.py
 python3 -m unittest discover -s tests -v
 ```
 
+An additional PostgreSQL migration test is opt-in. It requires a running Docker
+daemon, a locally available `postgres:16-alpine` image, and a PostgreSQL driver
+(`python3 -m pip install psycopg2-binary`) in the test environment:
+
+```bash
+LOOP_RUN_POSTGRES_TESTS=1 python3 -m unittest discover -s tests -p test_postgres_migrations.py -v
+```
+
+It creates and removes its own container and databases. The test checks a failed
+tenant migration and recovery; it does not guarantee atomic deployment across
+tenants or test a production schema.
+
 These checks validate a defined set of files, routing mappings, hook configuration,
 and bootstrap behavior. They do not prove a Kiro session loads a hook or that a
 model follows it; verify the discovery and model-selection flow in both hosts.
