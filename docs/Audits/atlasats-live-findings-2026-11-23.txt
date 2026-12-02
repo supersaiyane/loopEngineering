@@ -405,6 +405,8 @@ The same three hosted jobs passed for the subsequent root code commit cf0498375c
 
 Hosted validation/tests, secret scanning and declared test-dependency audit also passed for root code commit 0137a199ee1c5c3003907384c59db5a04fdb9809: https://github.com/supersaiyane/loopEngineering/actions/runs/46820140831. This does not validate actual Jira, deployments or all security risks.
 
+Hosted validation/tests, secret scanning and declared test-dependency audit passed for root code commit e21b6b08e8d30bdd4b09dd70d07441320e505f92: https://github.com/supersaiyane/loopEngineering/actions/runs/46822241983. This confirms only the workflow's stated scope.
+
 FINAL STATUS TABLE — ROOT FRAMEWORK — last checked 2026-12-02
 
 Status key: COMPLETE = stated scope verified; PARTIAL = implementation exists but full outcome is unfinished or unverified; BLOCKED = external dependency prevents progress; PENDING = not completed. Test-project artifacts are historical evidence only.
