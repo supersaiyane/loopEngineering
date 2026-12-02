@@ -144,6 +144,7 @@ class FrameworkContractTests(unittest.TestCase):
             self.assertTrue((target / "scripts/team_flow.py").is_file())
             self.assertTrue((target / "scripts/framework_upgrade.py").is_file())
             self.assertTrue((target / "scripts/sprint_report.py").is_file())
+            self.assertTrue((target / "scripts/sqlite_readonly.py").is_file())
             self.assertTrue((target / "scripts/security_scan.py").is_file())
             self.assertTrue((target / "scripts/project_index.py").is_file())
             self.assertTrue((target / "scripts/product_graph_template.html").is_file())

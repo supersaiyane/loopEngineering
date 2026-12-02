@@ -13,6 +13,7 @@
     "kiro/steering/session-guards.md",
     "scripts/sprint_gate.py",
     "scripts/sprint_report.py",
+    "scripts/sqlite_readonly.py",
     "scripts/usage_report.py",
     "scripts/security_scan.py",
     "scripts/delivery_setup.py",

@@ -532,6 +532,23 @@ reconstruct earlier creation history. It
 marks missing role and duration information as unknown and refuses to replace
 user-authored files.
 
+For a Python project that uses SQLite, the optional
+`scripts.sqlite_readonly.assert_sqlite_readonly` test helper can check that a
+read-only operation does not attempt SQL writes on its test connection:
+
+```python
+from scripts.sqlite_readonly import assert_sqlite_readonly
+
+# Set up the schema and data in an existing disposable database first.
+result = assert_sqlite_readonly(test_database, lambda conn: read_summary(conn, workspace))
+```
+
+The helper opens a fresh read-only connection and rejects SQL actions other than
+reads, functions and transaction control, including every PRAGMA. It detects an
+attempt even if the application catches SQLite's error. It observes only the
+connection passed to the callback; other connections, external side effects and
+user-defined functions require separate tests. Do not use it on a live database.
+
 For an explicit local vulnerability check with Trivy installed:
 
 ```bash

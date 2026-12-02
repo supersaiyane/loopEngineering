@@ -82,6 +82,7 @@ if [[ -d "$FRAMEWORK_DIR/scripts" ]]; then
   cp "$FRAMEWORK_DIR/scripts/validate-framework.py" "$TARGET/scripts/"
   cp "$FRAMEWORK_DIR/scripts/sprint_gate.py" "$TARGET/scripts/"
   cp "$FRAMEWORK_DIR/scripts/sprint_report.py" "$TARGET/scripts/"
+  cp "$FRAMEWORK_DIR/scripts/sqlite_readonly.py" "$TARGET/scripts/"
   cp "$FRAMEWORK_DIR/scripts/usage_report.py" "$TARGET/scripts/"
   cp "$FRAMEWORK_DIR/scripts/security_scan.py" "$TARGET/scripts/"
   cp "$FRAMEWORK_DIR/scripts/delivery_setup.py" "$TARGET/scripts/"

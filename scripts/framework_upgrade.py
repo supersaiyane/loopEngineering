@@ -15,7 +15,7 @@ import tempfile
 
 GROUPS = ('agents', 'hooks', 'steering', 'skills', 'adapters')
 SCRIPTS = ('bootstrap-project.sh', 'start-kiro-pxpipe.sh', 'validate-framework.py',
-           'sprint_gate.py', 'sprint_report.py', 'usage_report.py', 'security_scan.py',
+           'sprint_gate.py', 'sprint_report.py', 'sqlite_readonly.py', 'usage_report.py', 'security_scan.py',
            'delivery_setup.py', 'design_audit.py', 'discovery_score.py', 'migration_setup.py',
            'project_index.py', 'product_graph.py', 'product_graph_template.html',
            'team_flow.py', 'prepare_kiro_agents.py', 'framework_upgrade.py')

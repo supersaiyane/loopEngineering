@@ -74,6 +74,23 @@ Record limitations or skipped tests; do not assert migration success by reading
 a file. Generate standalone SQL only when it can be kept consistent with the
 authoritative migration source.
 
+For operations specified as read-only, test for attempted writes as well as
+unchanged result rows: a no-op update can acquire locks, and metadata writes may
+leave table snapshots unchanged. For SQLite functions that accept a connection,
+`scripts.sqlite_readonly.assert_sqlite_readonly` can exercise a pre-initialized
+disposable database on its own connection; it does not observe other connections,
+external side effects or user-defined functions and rejects all PRAGMAs. Exercise
+the real application entry point separately. Where relevant, test numeric binding
+limits, malformed input, empty scope identifiers and database locks against the
+specified error behavior. Record unsupported cases and do not expose raw internal
+exceptions as successful error handling.
+
+When a story specifies a blocking mutation criterion, do not silently narrow it
+after a non-equivalent survivor appears. Either fix the relevant test and rerun
+the check, or record an explicitly authorized change to the criterion and its
+impact. Mark genuinely equivalent variants with supporting evidence; report
+unresolved survivors rather than converting them into a pass by assumption.
+
 For a new Python/SQLAlchemy project, `python3 scripts/migration_setup.py` can
 set up an opt-in Alembic revision chain without replacing an existing setup.
 It creates no schema: the database architect must author and review revisions,

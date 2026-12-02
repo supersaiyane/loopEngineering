@@ -42,6 +42,18 @@ class FrameworkUpgradeTests(unittest.TestCase):
         self.assertEqual((self.target / '.kiro/steering/routing.md').read_text(), 'old\n')
         self.assertFalse((self.target / '.kiro/steering/new.md').exists())
 
+    def test_new_sqlite_test_helper_is_installed_and_restored_in_a_fixture(self):
+        (self.new / 'scripts').mkdir()
+        (self.new / 'scripts/sqlite_readonly.py').write_text('fixture helper\n')
+        args = ('--source', self.new, '--baseline', self.old, '--target', self.target)
+        result = self.run_upgrade(*args, '--apply', '--backup-dir', self.backup)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        helper = self.target / 'scripts/sqlite_readonly.py'
+        self.assertEqual(helper.read_text(), 'fixture helper\n')
+        result = self.run_upgrade('--target', self.target, '--restore', self.backup)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertFalse(helper.exists())
+
     def test_customized_existing_file_blocks_the_entire_upgrade(self):
         path = self.target / '.kiro/steering/routing.md'
         path.write_text('user customized\n')
