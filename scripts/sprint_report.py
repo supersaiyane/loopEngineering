@@ -206,6 +206,15 @@ def main():
             duration = elapsed.get(id(event), 'Unknown') if event.get('action') == 'complete' else 'Unknown'
             lines.append('| ' + ' | '.join(map(cell, (story, event.get('role', 'Unknown'), event.get('action', 'Unknown'), event.get('summary', 'Not recorded'), ', '.join(artifacts) or 'Not recorded', skill_paths, duration))) + ' |')
     lines.extend(['', 'Elapsed wall time is derived from recorded start and completion events; it includes waiting and does not establish active effort. Agent calls and skills used remain unverified unless independently checked in the host.'])
+    supplemental = folder / 'evidence' / 'supplemental-calls.md'
+    if supplemental.exists() or supplemental.is_symlink():
+        if supplemental.is_symlink() or not supplemental.resolve().is_relative_to(root):
+            raise ValueError('supplemental contribution record escapes the project or is symlinked')
+        source = supplemental.read_text(encoding='utf-8')
+        lines.extend(['', '## Supplemental contribution record', '',
+                      f'Copied from [supplemental-calls.md](../sprint-{args.sprint}/evidence/supplemental-calls.md). '
+                      'These are unverified local claims, not proof of invocation or completion.', ''])
+        lines.extend('> ' + line for line in source.splitlines())
     tracker.extend(['', '## Local tracker events', '', '| Story | Timestamp | Status | Note |', '|---|---|---|---|'])
     tracker.extend(history_lines or ['| Unknown | Unknown | Unknown | No local tracker events available |'])
     tracker.extend(['', '## Working tree at report generation', '',

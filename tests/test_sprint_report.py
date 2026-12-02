@@ -8,6 +8,23 @@ SCRIPT = Path(__file__).resolve().parents[1] / 'scripts/sprint_report.py'
 
 
 class SprintReportTests(unittest.TestCase):
+    def test_supplemental_contribution_record_is_visible_and_unverified(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            folder = root / 'docs/sprint-2'
+            (folder / 'stories').mkdir(parents=True)
+            (folder / 'evidence').mkdir()
+            (folder / 'stories/S2-02.md').write_text('# Story\n')
+            (folder / 'evidence/supplemental-calls.md').write_text(
+                '# Supplemental calls\n| S2-02 | security_engineer | Review attempt |\n')
+            result = subprocess.run(['python3', str(SCRIPT), '--root', str(root), '2'], text=True, capture_output=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            report = (root / 'docs/reports/sprint-2-agents.md').read_text()
+            self.assertIn('security_engineer', report)
+            self.assertIn('Review attempt', report)
+            self.assertIn('supplemental-calls.md', report)
+            self.assertIn('unverified', report.lower())
+
     def test_bootstrap_dashboard_tables_show_local_story_counts_across_sprints(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

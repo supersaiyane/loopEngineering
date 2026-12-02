@@ -120,5 +120,75 @@ class ProductGraphTests(unittest.TestCase):
         self.assertEqual((self.folder / "product-graph.yaml").read_text(), before)
 
 
+    def test_audit_reports_stale_python_function_lines_without_changing_graph(self):
+        source = self.root / 'app.py'
+        source.write_text('def run():\n    pass\n')
+        graph_path = self.folder / 'product-graph.yaml'
+        graph_path.write_text(json.dumps({'nodes': [
+            {'id': 'run', 'type': 'function', 'label': 'run', 'file': 'app.py', 'line': 1},
+            {'id': 'external', 'type': 'service', 'label': 'API', 'file': 'app.py'}], 'edges': []}))
+        before = graph_path.read_bytes()
+        cmd = ['python3', str(SCRIPT), '--root', str(self.root), 'audit']
+        result = subprocess.run(cmd, text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        findings = {item['id']: item for item in json.loads(result.stdout)['nodes']}
+        self.assertEqual(findings['run']['status'], 'match')
+        self.assertEqual(findings['external']['status'], 'unverified')
+        source.write_text('# new line\ndef run():\n    pass\n')
+        result = subprocess.run(cmd, text=True, capture_output=True)
+        self.assertNotEqual(result.returncode, 0)
+        findings = {item['id']: item for item in json.loads(result.stdout)['nodes']}
+        self.assertEqual(findings['run']['status'], 'stale')
+        self.assertEqual(findings['run']['recorded_line'], 1)
+        self.assertEqual(findings['run']['actual_line'], 2)
+        self.assertEqual(graph_path.read_bytes(), before)
+
+    def test_audit_does_not_guess_between_duplicate_python_definitions(self):
+        (self.root / 'app.py').write_text('class A:\n    def run(self): pass\nclass B:\n    def run(self): pass\n')
+        (self.folder / 'product-graph.yaml').write_text(json.dumps({'nodes': [
+            {'id': 'run', 'type': 'function', 'label': 'run', 'file': 'app.py', 'line': 2}], 'edges': []}))
+        result = subprocess.run(['python3', str(SCRIPT), '--root', str(self.root), 'audit'], text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)['nodes'][0]['status'], 'unverified')
+
+    def test_audit_refuses_sources_outside_the_project(self):
+        (self.folder / 'product-graph.yaml').write_text(json.dumps({'nodes': [
+            {'id': 'escape', 'type': 'function', 'label': 'run', 'file': '../outside.py', 'line': 1}], 'edges': []}))
+        result = subprocess.run(['python3', str(SCRIPT), '--root', str(self.root), 'audit'], text=True, capture_output=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('outside project', result.stderr)
+
+    def test_later_patch_can_correct_a_source_line_without_changing_old_patch(self):
+        (self.root / 'app.py').write_text('def run():\n    pass\n')
+        original = self.folder / 'graph-patch-sprint1-S1-01.yaml'
+        original.write_text(json.dumps({'sprint': 1, 'story': 'S1-01', 'nodes_added': [
+            {'id': 'run', 'type': 'function', 'label': 'run', 'file': 'app.py', 'line': 1}]}))
+        self.assertEqual(self.merge().returncode, 0)
+        before = original.read_bytes()
+        (self.root / 'app.py').write_text('# header\ndef run():\n    pass\n')
+        (self.folder / 'graph-patch-sprint2-S2-01.yaml').write_text(json.dumps({
+            'sprint': 2, 'story': 'S2-01', 'nodes_modified': [
+                {'id': 'run', 'changes': 'Source line moved', 'line': 2}]}))
+        result = subprocess.run(['python3', str(SCRIPT), '--root', str(self.root), 'merge', '2'], text=True, capture_output=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        graph = json.loads((self.folder / 'product-graph.yaml').read_text())
+        self.assertEqual(graph['nodes'][0]['line'], 2)
+        self.assertEqual(original.read_bytes(), before)
+        result = subprocess.run(['python3', str(SCRIPT), '--root', str(self.root), 'audit'], text=True, capture_output=True)
+        self.assertEqual(json.loads(result.stdout)['nodes'][0]['status'], 'match')
+
+    def test_invalid_line_correction_blocks_merge_without_writing(self):
+        self.write_patch([])
+        self.assertEqual(self.merge().returncode, 0)
+        graph = self.folder / 'product-graph.yaml'
+        before = graph.read_bytes()
+        (self.folder / 'graph-patch-sprint2-S2-01.yaml').write_text(json.dumps({
+            'sprint': 2, 'story': 'S2-01', 'nodes_modified': [
+                {'id': 'api', 'changes': 'Invalid location', 'line': 0}]}))
+        result = subprocess.run(['python3', str(SCRIPT), '--root', str(self.root), 'merge', '2'], text=True, capture_output=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(graph.read_bytes(), before)
+
+
 if __name__ == "__main__":
     unittest.main()

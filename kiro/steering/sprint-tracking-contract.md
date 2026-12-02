@@ -62,7 +62,11 @@ not push without authorization. After the commit, run `python3
 scripts/sprint_gate.py run-check N STORY-ID -- <verification-command>` to
 capture the exit status and output against that commit. Do not put secrets in
 the command or output; evidence is stored in the project. The helper requires a
-clean tracked worktree and blocks unexpected untracked files.
+clean tracked worktree and blocks unexpected untracked files. Story and sprint
+completion checks repeat that untracked-file check, so newly added project files
+cannot be hidden behind earlier verification. Local tracker, evidence and specified
+handoff metadata are permitted; Git-ignored files are not checked. Review those
+separately, and preserve existing work when resolving a blocked check.
 Update the real Jira issue to Done, or the local record when using local mode.
 Then execute `python3 scripts/sprint_gate.py check-story N STORY-ID --mode jira`
 (or `--mode local` if using local mode). The checker verifies the tracker status and a

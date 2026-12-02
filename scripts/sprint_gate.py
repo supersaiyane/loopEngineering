@@ -262,6 +262,17 @@ def evidence_path(root, sprint, story_id):
     return path
 
 
+def unexpected_untracked(git, sprint):
+    """Allow only local tracking and handoff metadata outside the commit."""
+    result = git("ls-files", "--others", "--exclude-standard", "-z")
+    if result.returncode:
+        raise Blocked("could not inspect untracked files before verification")
+    allowed = (f"docs/sprint-{sprint}/jira/", f"docs/sprint-{sprint}/evidence/")
+    metadata = {'.loop/team-flow.json', '.loop/foundation-sequence.json'}
+    return [path for path in result.stdout.split('\0') if path
+            and not path.startswith(allowed) and path not in metadata]
+
+
 def run_check(root, sprint, story_id, command):
     if command and command[0] == "--":
         command = command[1:]
@@ -274,12 +285,7 @@ def run_check(root, sprint, story_id, command):
         raise Blocked("verify this story at its own HEAD commit before moving on")
     if git("diff", "--quiet").returncode or git("diff", "--cached", "--quiet").returncode:
         raise Blocked("commit or remove tracked worktree changes before verification")
-    untracked = git("ls-files", "--others", "--exclude-standard")
-    if untracked.returncode:
-        raise Blocked("could not inspect untracked files before verification")
-    allowed = (f"docs/sprint-{sprint}/jira/", f"docs/sprint-{sprint}/evidence/")
-    metadata = {'.loop/team-flow.json', '.loop/foundation-sequence.json'}
-    if any(not path.startswith(allowed) and path not in metadata for path in untracked.stdout.splitlines()):
+    if unexpected_untracked(git, sprint):
         raise Blocked("untracked project files must be reviewed before verification")
     try:
         result = subprocess.run(command, cwd=root, text=True, capture_output=True, timeout=300)
@@ -287,10 +293,12 @@ def run_check(root, sprint, story_id, command):
     except (OSError, subprocess.TimeoutExpired) as exc:
         exit_code, stdout, stderr = -1, "", type(exc).__name__
     post_head = git("rev-parse", "HEAD")
-    post_untracked = git("ls-files", "--others", "--exclude-standard")
+    try:
+        post_untracked = unexpected_untracked(git, sprint)
+    except Blocked:
+        post_untracked = True
     if (post_head.returncode or post_head.stdout.strip() != sha or git("diff", "--quiet").returncode
-            or git("diff", "--cached", "--quiet").returncode or post_untracked.returncode
-            or any(not path.startswith(allowed) and path not in metadata for path in post_untracked.stdout.splitlines())):
+            or git("diff", "--cached", "--quiet").returncode or post_untracked):
         exit_code = -1
         stderr += "\nVerification changed HEAD or the project worktree; review changes and rerun."
     target = evidence_path(root, sprint, story_id)
@@ -429,6 +437,8 @@ def main():
         git = verify_git(root)
         if args.command in ("check-story", "check-sprint") and (git("diff", "--quiet").returncode or git("diff", "--cached", "--quiet").returncode):
             raise Blocked("tracked worktree changes must be reviewed before completion")
+        if args.command in ("check-story", "check-sprint") and unexpected_untracked(git, args.sprint):
+            raise Blocked("untracked project files must be reviewed before completion")
         selected = [args.story] if args.command == "check-story" else sorted(ids)
         seen = set()
         for story_id in selected:

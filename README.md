@@ -489,6 +489,19 @@ mapping and live import validation; native Jira history, duplicate handling on
 manual import, and automated synchronization are not yet supported. See the
 [tracking contract](kiro/steering/sprint-tracking-contract.md).
 
+Story and sprint completion checks block unexpected untracked files as well as
+changes to tracked files. Local tracker and evidence files and the documented
+handoff metadata are allowed; Git-ignored files are outside this check. Review
+and preserve existing work before resolving a blocked check.
+
+After merging a product graph, run `python3 scripts/product_graph.py audit`.
+It reports missing source files and checks recorded line numbers for uniquely
+named Python functions. Other nodes are marked unverified: the command does not
+validate graph relationships or establish semantic correctness. Correct a
+source line through a later story patch's `nodes_modified` entry, using an
+`id`, a `changes` description and a positive integer `line`; prior patches stay
+unchanged.
+
 Sprint reports update their own rows in the standard baseline and discipline
 dashboard tables. Story counts describe local tracker records; other metrics
 remain unknown until supported by evidence. Custom tables and manually written

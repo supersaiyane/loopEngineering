@@ -98,6 +98,24 @@ class SprintGateTests(unittest.TestCase):
         (self.root / "app.txt").write_text("changed since verification\n")
         self.assertNotEqual(self.run_gate("check-story", "1", "S1-01", "--mode", "local").returncode, 0)
 
+    def test_untracked_code_added_after_verification_blocks_completion(self):
+        self.run_gate("init-local", "1")
+        self.run_gate("update-local", "1", "S1-01", "--status", "Done")
+        (self.root / "app.txt").write_text("verified work\n")
+        subprocess.run(["git", "-C", str(self.root), "add", "app.txt"], check=True)
+        subprocess.run(["git", "-C", str(self.root), "commit", "-qm", "feat: implement S1-01"], check=True)
+        result = self.run_gate("run-check", "1", "S1-01", "--", "python3", "-c", "print('ok')")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.run_gate("check-story", "1", "S1-01", "--mode", "local").returncode, 0)
+        (self.root / "new source.py").write_text("not part of the verified commit\n")
+        result = self.run_gate("check-story", "1", "S1-01", "--mode", "local")
+        self.assertNotEqual(result.returncode, 0, result.stdout)
+        self.assertIn("untracked", result.stderr.lower())
+        result = self.run_gate("check-sprint", "1", "--mode", "local")
+        self.assertNotEqual(result.returncode, 0, result.stdout)
+        self.assertIn("untracked", result.stderr.lower())
+        self.assertTrue((self.root / "new source.py").exists())
+
     def test_local_team_workflow_links_handoff_check_and_graph(self):
         self.assertEqual(self.run_gate("init-local", "1").returncode, 0)
         plan = {"tasks": [

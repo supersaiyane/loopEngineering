@@ -480,6 +480,12 @@ When GATE 5 passes:
      `python3 scripts/product_graph.py merge N --require-complete` for all story patches.
    - Verify `docs/graph/product-graph.yaml` and the single cumulative
      `docs/graph/product-graph.html`. Inspect the story filters and source links.
+   - Run `python3 scripts/product_graph.py audit` to check recorded Python
+     function locations and source-file existence. Treat unverified nodes and
+     relationship accuracy as requiring manual review; exit 0 only means no
+     checked location was stale or missing. To correct a location, include a
+     positive integer `line` and a `changes` description in a later story patch's
+     `nodes_modified` entry, verify it against the source, and merge the patch.
    - Preserve all story patches. Existing historical HTML files are user data;
      do not delete or overwrite them. Do not generate new per-story or per-sprint HTML.
    - Even if no structural change exists, merge the retained empty story patches.

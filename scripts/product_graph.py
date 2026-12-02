@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Merge story graph patches and render a standalone product graph."""
 import argparse
+import ast
 import hashlib
 import json
 from pathlib import Path
@@ -30,6 +31,52 @@ def render(graph, provenance):
     data = json.dumps({"nodes": graph["nodes"], "edges": graph["edges"], "provenance": provenance}, ensure_ascii=False).replace("</", "<\\/")
     template = Path(__file__).with_name("product_graph_template.html").read_text(encoding="utf-8")
     return template.replace("__GRAPH_DATA__", data)
+
+
+def audit(root):
+    """Check recorded Python function locations; leave other claims unverified."""
+    path = root / 'docs/graph/product-graph.yaml'
+    if not path.resolve().is_relative_to(root) or not path.is_file():
+        raise GraphError('product graph is missing or outside the project')
+    graph = load(path)
+    if not isinstance(graph, dict) or not isinstance(graph.get('nodes'), list):
+        raise GraphError('invalid product graph')
+    results, seen = [], set()
+    for node in graph['nodes']:
+        if not isinstance(node, dict) or not isinstance(node.get('id'), str) or node['id'] in seen:
+            raise GraphError('invalid or duplicate graph node')
+        seen.add(node['id'])
+        entry = {'id': node['id'], 'status': 'unverified'}
+        filename = node.get('file')
+        if filename is not None:
+            if not isinstance(filename, str) or not filename:
+                raise GraphError(f"invalid source for node {node['id']}")
+            source = (root / filename).resolve()
+            if not source.is_relative_to(root):
+                raise GraphError(f"node source outside project: {filename}")
+            if not source.is_file():
+                entry['status'] = 'missing'
+            elif (node.get('type') == 'function' and source.suffix == '.py'
+                  and isinstance(node.get('label'), str) and node['label'].isidentifier()
+                  and type(node.get('line')) is int and node['line'] > 0):
+                entry['recorded_line'] = node['line']
+                try:
+                    tree = ast.parse(source.read_text(encoding='utf-8'))
+                except (OSError, UnicodeError, SyntaxError):
+                    pass
+                else:
+                    matches = [item.lineno for item in ast.walk(tree)
+                               if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef))
+                               and item.name == node['label']]
+                    if len(matches) == 1:
+                        entry['actual_line'] = matches[0]
+                        entry['status'] = 'match' if matches[0] == node['line'] else 'stale'
+                    elif not matches:
+                        entry['status'] = 'missing'
+        results.append(entry)
+    print(json.dumps({'scope': 'Python function locations and source existence only',
+                      'nodes': results}, indent=2))
+    return 1 if any(item['status'] in ('stale', 'missing') for item in results) else 0
 
 
 def merge(root, sprint, require_complete=False):
@@ -99,6 +146,15 @@ def merge(root, sprint, require_complete=False):
             if not isinstance(change, dict) or change.get("id") not in existing or not isinstance(change.get("changes"), str):
                 raise GraphError(f"invalid node modification in {path.name}")
             node = existing[change["id"]]
+            if 'line' in change:
+                filename = node.get('file')
+                if (type(change['line']) is not int or change['line'] < 1
+                        or not isinstance(filename, str) or not filename):
+                    raise GraphError(f"invalid source line in {path.name}")
+                source = (root / filename).resolve()
+                if not source.is_relative_to(root) or not source.is_file():
+                    raise GraphError(f"node source missing or outside project: {filename}")
+                node['line'] = change['line']
             node["description"] = (node.get("description", "") + "\n" + change["changes"]).strip()
         for edge in patch.get("edges_added", []):
             if not isinstance(edge, dict) or edge.get("from") not in existing or edge.get("to") not in existing or not edge.get("type"):
@@ -135,12 +191,16 @@ def merge(root, sprint, require_complete=False):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path.cwd())
-    parser.add_argument("command", choices=("merge",))
-    parser.add_argument("sprint", type=int)
+    parser.add_argument("command", choices=("merge", "audit"))
+    parser.add_argument("sprint", type=int, nargs="?")
     parser.add_argument("--require-complete", action="store_true", help="Require a patch for each sprint story card before closure")
     args = parser.parse_args()
     try:
-        if args.sprint < 1:
+        if args.command == 'audit':
+            if args.sprint is not None or args.require_complete:
+                raise GraphError('audit does not accept a sprint or --require-complete')
+            return audit(args.root.resolve())
+        if args.sprint is None or args.sprint < 1:
             raise GraphError("sprint must be positive")
         merge(args.root.resolve(), args.sprint, args.require_complete)
         return 0
