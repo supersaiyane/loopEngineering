@@ -25,6 +25,22 @@ class SprintReportTests(unittest.TestCase):
             self.assertIn('supplemental-calls.md', report)
             self.assertIn('unverified', report.lower())
 
+    def test_external_symlinked_tracker_is_not_read_into_report(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            parent = Path(tmp)
+            root = parent / 'project'
+            folder = root / 'docs/sprint-1'
+            (folder / 'stories').mkdir(parents=True)
+            (folder / 'jira').mkdir()
+            (folder / 'stories/S1-01.md').write_text('# Story\n')
+            outside = parent / 'private.json'
+            outside.write_text(json.dumps({'story_id': 'S1-01', 'status': 'SECRET-OUTSIDE-PROJECT'}))
+            (folder / 'jira/S1-01.local.json').symlink_to(outside)
+            result = subprocess.run(['python3', str(SCRIPT), '--root', str(root), '1'], text=True, capture_output=True)
+            self.assertNotEqual(result.returncode, 0, result.stdout)
+            self.assertNotIn('SECRET-OUTSIDE-PROJECT', result.stdout + result.stderr)
+            self.assertFalse((root / 'docs/reports/sprint-1-git-tracker.md').exists())
+
     def test_bootstrap_dashboard_tables_show_local_story_counts_across_sprints(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

@@ -58,7 +58,9 @@ def cell(value):
     return str(value if value is not None else 'Unknown').replace('|', '\\|').replace('\n', ' ')
 
 
-def read_json(path):
+def read_json(path, root):
+    if not path.resolve().is_relative_to(root):
+        raise ValueError(f'record path escapes the project: {path}')
     try:
         value = json.loads(path.read_text(encoding='utf-8'))
         return value if isinstance(value, dict) else {}
@@ -136,7 +138,7 @@ def main():
     events, planned_tasks = [], []
     for path in ledger_paths:
         if path.resolve().is_relative_to(root):
-            data = read_json(path)
+            data = read_json(path, root)
             if isinstance(data.get('events'), list):
                 events.extend(e for e in data['events'] if isinstance(e, dict))
             if isinstance(data.get('tasks'), dict):
@@ -155,8 +157,8 @@ def main():
         story = card.stem
         pattern = re.compile(r'(?<![A-Za-z0-9_-])' + re.escape(story) + r'(?![A-Za-z0-9_-])', re.I)
         matching = [(sha, title) for sha, title in commits if pattern.search(title)]
-        record = read_json(folder / 'jira' / f'{story}.local.json')
-        receipt = read_json(folder / 'jira' / f'{story}.json')
+        record = read_json(folder / 'jira' / f'{story}.local.json', root)
+        receipt = read_json(folder / 'jira' / f'{story}.json', root)
         if record.get('story_id') == story:
             status = record.get('status', 'Unknown')
             sync = f"Local {story} ({record.get('sync_state', 'unknown')}); docs/sprint-{args.sprint}/jira/{story}.local.json"
@@ -176,7 +178,7 @@ def main():
             status, sync = 'Unknown', 'No tracker record'
         if str(status).lower() == 'done':
             done_count += 1
-        ev = read_json(folder / 'evidence' / f'{story}.json')
+        ev = read_json(folder / 'evidence' / f'{story}.json', root)
         matching_shas = {sha for sha, _ in matching}
         if ev.get('story_id') == story and ev.get('commit') in matching_shas and type(ev.get('exit_code')) is int and isinstance(ev.get('command'), list) and ev['command']:
             check = f"Recorded exit {ev['exit_code']} at {ev['commit'][:12]}"
